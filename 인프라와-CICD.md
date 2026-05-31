@@ -9,7 +9,7 @@
 | 실행 환경 | Google Cloud Run |
 | 관계형 데이터 | Cloud SQL for PostgreSQL |
 | 파일 자원 | Google Cloud Storage |
-| AI 생성 | Google Gemini API |
+| AI 생성 | External AI API |
 | 자동 배포 | GitHub Actions |
 
 ## 분리 배포를 선택한 이유

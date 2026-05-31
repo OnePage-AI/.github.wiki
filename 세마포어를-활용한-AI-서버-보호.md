@@ -1,7 +1,7 @@
 # [트러블슈팅] AI 서버의 물리적 보호: asyncio.Semaphore를 활용한 동시성 제어
 
 ## 1. 문제 상황
-GCP Cloud Run 환경에서 운영 중인 AI 워커가 대규모 사용자의 동시 요청을 받을 때, 메모리 부족으로 인한 **컨테이너 크래시(Crash)** 혹은 Gemini API의 **429 Rate Limit(할당량 초과)** 오류가 빈번하게 발생했습니다. 특히 대용량 문서는 단일 요청만으로도 수십 개의 이미지 페이로드를 포함하여 서버 자원을 극심하게 소모했습니다.
+GCP Cloud Run 환경에서 운영 중인 AI 워커가 대규모 사용자의 동시 요청을 받을 때, 메모리 부족으로 인한 **컨테이너 크래시(Crash)** 혹은 외부 AI API의 **429 Rate Limit(할당량 초과)** 오류가 빈번하게 발생했습니다. 특히 대용량 문서는 단일 요청만으로도 수십 개의 이미지 페이로드를 포함하여 서버 자원을 극심하게 소모했습니다.
 
 ## 2. 병목 분석 및 가설
 *   **리소스 고갈**: 비동기 워커가 큐에서 작업을 제한 없이 가져와 실행할 경우, CPU와 메모리 사용량이 급증하여 운영 인프라의 안정성을 저해합니다.
@@ -19,7 +19,7 @@ semaphore = asyncio.Semaphore(2)
 async def process_ai_task(payload):
     async with semaphore:
         # 이 블록 내부에는 최대 2개의 비동기 태스크만 진입 가능
-        result = await call_gemini_api(payload)
+        result = await call_external_ai_api(payload)
         return result
 ```
 
